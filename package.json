@@ -1,0 +1,18 @@
+{
+  "name": "invicta-equipe-bia",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.mjs && node test/extension.test.mjs",
+    "seed": "node scripts/create-codes.mjs",
+    "test:extension": "node test/extension.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

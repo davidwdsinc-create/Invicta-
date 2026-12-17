@@ -1,0 +1,4 @@
+import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';import handler from './api/index.js';
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.zip':'application/zip','.png':'image/png'};
+const server=http.createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost');if(url.pathname.startsWith('/api/'))return handler(req,res);let file=url.pathname==='/'?'index.html':url.pathname.slice(1);file=path.normalize(file).replace(/^(\.\.[/\\])+/, '');try{const data=await fs.readFile(path.join(process.cwd(),'public',file));res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end('Não encontrado');}});
+const port=Number(process.env.PORT||3000);server.listen(port,()=>console.log(`Invicta local em http://localhost:${port}`));
